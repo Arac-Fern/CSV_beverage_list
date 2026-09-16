@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "cis226"
+assignment: "cis226-assignment-1"
+owner:
+  username: "Arac-Fern"
+  id: 325471260
+  accepted_at: "2026-09-16T20:48:53Z"
+source:
+  owner: "cis226"
+  owner_id: 131721553
+  repo: "cis226-assignment-1-template"
+  branch: "main"
