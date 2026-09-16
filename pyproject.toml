@@ -1,0 +1,90 @@
+################################################################################
+### Project Metadata
+################################################################################
+[project]
+name = "CIS226-Assignment-1"
+description = "CIS226 Assignment 1"
+readme = "README.md"
+
+################################################################################
+### Ruff Configuration
+################################################################################
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",  # Pycodestyle (Defaults)
+    "F",  # Pyflakes (Defaults)
+    "I",  # Isort (Import sorting)
+    "G",  # Flake8-Logging-Format
+    "N",  # Flake8-Naming (Naming convention enforcement)
+    "D",  # Pydocstyle (Docstring style)
+    "DJ", # Flake8-Django (Django-specific rules)
+    "UP", # Pyupgrade (Upgrade syntax to modern Python)
+]
+ignore = [
+    "D104", # Pydocstyle: undocumented-public-package
+    "D105", # Pydocstyle: undocumented-magic-method
+    "D106", # Pydocstyle: undocumented-public-nested-class
+    "D107", # Pydocstyle: undocumented-public-init
+    "D202", # Pydocstyle: no-blank-lines-after-docstring
+    "D400", # Pydocstyle: missing-trailing-period
+    "D415", # Pydocstyle: missing-terminal-punctuation
+]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+force-wrap-aliases = true
+combine-as-imports = true
+
+[tool.ruff.lint.isort.import-heading]
+future = "Future imports"
+standard-library = "Standard library imports"
+third-party = "Third party imports"
+first-party = "First party imports"
+local-folder = "Local folder imports"
+
+[tool.ruff.lint.per-file-ignores]
+# D: Pydocstyle
+"**/admin.py" = ["D101"]
+"**/apps.py" = ["D101"]
+"**/forms.py" = ["D101"]
+"**/management/commands/*.py" = ["D101", "D102"]
+"**/test_*.py" = ["D100", "D101", "D102", "D205"]
+"**/tests.py" = ["D100", "D101", "D102", "D205"]
+# E: Pycodestyle
+"**/expected_output/*.py" = ["E501"]
+# F: Pyflakes
+"**/__init__.py" = ["F403"]
+# Migrations
+"**/migrations/*.py" = ["D100", "D101", "I001"]
+
+[tool.ruff.lint.pep8-naming]
+extend-ignore-names = [
+    "pk",
+    "register",
+    "f",
+    "i",
+    "x",
+    "y",
+    "db",
+    "fs",
+    "by",
+    "ws",
+    "wb",
+    "urlpatterns",
+    "app_name",
+    "logger",
+    "UserModel",
+    "websocket_urlpatterns",
+    "assert*",
+    "subTest",
+    "argParser",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pyflakes]
+extend-generics = ["django.db.models.ForeignKey"]
