@@ -1,7 +1,7 @@
 # Assignment 1 - Review of Python Basic Concepts and Introduction to Git
 
 ## Author
-
+Aracely F
 
 
 ## Description
@@ -148,5 +148,5 @@ Try to send any dependencies (instances of classes needed inside other classes) 
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
-
+None
 
