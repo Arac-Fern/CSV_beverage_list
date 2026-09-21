@@ -1,7 +1,12 @@
-"""Program code"""
+# Aracely F
+# CIS 226
+# Sept 21, 2026
+# """Program code"""
 
 # First party imports
 from beverage import Beverage
+# from beverage import BeverageCollection
+# from user_interface import UserInterface
 
 
 def main(*args):
