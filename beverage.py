@@ -1,7 +1,7 @@
 # Aracely F
 # CIS 226
 # Sept 21, 2026
-# """Beverage Module"""
+"""Beverage Module"""
 
 
 class Beverage:

@@ -149,5 +149,6 @@ Try to send any dependencies (instances of classes needed inside other classes) 
 
 ## Known Problems, Issues, And/Or Errors in the Program
 -- The add() and search() methods in Beverage_collection in beverage.py currently only pass values.
--- The user_interface.py file is currently empty except for a few comments.
+-- Menu option functions are empty in.
+-- Program is stuck in a loop when choosing a menu option.
 
