@@ -36,21 +36,16 @@ class Beverage:
 class BeverageCollection:
     """Class to hold all instances of Beverage"""
 
-    # Constructor
-    def __init__(self, __beverages):
-        """Constructor"""
-        self.__beverages = __beverages
-
     # String method
     def __str__(self):
         """String Method"""
         return f"{self.__beverages}"
 
     # Methods
-    def add():  # FIX ME!!!
+    def add_beverage(self):  # FIX ME!!!
         """Add beverage to Beverage_collection"""
         return
 
-    def search():  # FIX ME!!!
+    def search_beverage(self):  # FIX ME!!!
         """Search for a beverage within Beverage_collection"""
         return

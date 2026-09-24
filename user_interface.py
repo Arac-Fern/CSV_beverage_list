@@ -32,8 +32,14 @@ class UserInterface:
             # Re-get user menu selection
             selection = input()
 
-        # Return user selection
-        return selection
+        # Return user selection as ans int value
+        return int(selection)
+
+    def file_error_message(self, error_type):
+        """Message for file errors"""
+        print(f"ERROR: Unexpected file error: {error_type}")
+        print("Should not show up for this assignment.")
+        print()
 
     def __print_menu(self):
         """Print menu to user"""
