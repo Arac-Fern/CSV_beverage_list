@@ -4,10 +4,9 @@
 """Program code"""
 
 # First party imports
-from beverage import Beverage
+from beverage import Beverage, BeverageCollection
 from user_interface import UserInterface
 from utils import CSVProcessor
-# from beverage import BeverageCollection
 
 
 def main(*args):
@@ -16,13 +15,11 @@ def main(*args):
     ui = UserInterface()
     # Make an instance of CSV Processor
     csv_processor = CSVProcessor()
-    # Make new instance of beverage
-    my_beverage = Beverage("n/a", "n/a", "n/a", 0.00, False)
     # Make new instance of beverage collection
-    # my_beverage_collection = beverageCollection()
+    my_beverage_collection = BeverageCollection()
 
     # File path
-    file_path = "beverage_list.csv"
+    csv_file_path = "datafiles/beverage_list.csv"
 
     # Get user input
     selection = ui.print_menu_get_selection()
@@ -32,11 +29,11 @@ def main(*args):
         if selection == 1:  # FIX ME!!!
             """Load file"""
             # Make beverage_list
-            beverage_list = []
+            beverages = []
 
             try:
                 # try to load csv file to beverage_list
-                csv_processor.import_csv(file_path, beverage_list)
+                csv_processor.import_csv(csv_file_path, beverages)
             except FileNotFoundError:
                 # File not found error. Should not be used.
                 ui.file_error_message("FNF")
