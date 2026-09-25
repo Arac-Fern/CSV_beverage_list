@@ -148,5 +148,5 @@ os --- Miscellaneous operating system interfaces --- Python 3.14.7 documentation
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
--- The 'search list' menu option does not have function
+-- when adding a new beverage, there is noticeably limited restrictions on what can be input for pack, price, and active(less so).
 

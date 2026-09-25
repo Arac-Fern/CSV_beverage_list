@@ -60,7 +60,7 @@ def main(*args):
             """Print beverage list"""
             ui.print_list()
             print(my_beverage_collection)
-        elif selection == 3:  # FIX ME!!!
+        elif selection == 3:
             """Search for beverage"""
             # Get beverage id for search
             beverage_id = ui.get_beverage_id()
@@ -70,16 +70,12 @@ def main(*args):
             found_message = my_beverage_collection.search_beverage(beverage_id)
             # Prints results
             ui.found_beverage_message(found_message)
-        elif selection == 4:  # FIX ME!!!
+        elif selection == 4:
             """Add new beverage"""
-            # Make new instance of beverage
-            new_beverage = ["fill", "fill", "fill", 0.00, False]
-
             # Ask for beverage details
-            # ui.get_beverage_details(new_beverage)
-            # Add new beverage to beverage collection
-            my_beverage_collection.add_beverage(new_beverage)
-            print("beverage added.")
+            ui.get_beverage_details(my_beverage_collection)
+            # UI message
+            ui.add_beverage_message()
 
         # Re-get user input
         selection = ui.print_menu_get_selection()

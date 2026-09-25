@@ -3,6 +3,9 @@
 # Sept 21, 2026
 """User_interface Module"""
 
+# First party imports
+from beverage import Beverage, BeverageCollection
+
 
 class UserInterface:
     """Class to handle the screen's inputs and outputs for the program"""
@@ -91,6 +94,23 @@ class UserInterface:
         print(message)
         print()
 
+    def get_beverage_details(self, beverage_collection):
+        """Get details for a new beverage"""
+        parts = ["n/a", "n/a", "n/a", 0.00, False]
+
+        parts[0] = self.get_beverage_id()
+        parts[1] = self.__get_beverage_name()
+        parts[2] = self.__get_beverage_pack()
+        parts[3] = self.__get_beverage_price()
+        parts[4] = self.__get_beverage_active()
+
+        beverage_collection.add_beverage(parts)
+
+    def add_beverage_message(self):
+        """Print message when beverage has been added."""
+        print("Your new beverage has been added.")
+        print()
+
     def __print_menu(self):
         """Print menu to user"""
         print("=================================================")
@@ -139,6 +159,171 @@ class UserInterface:
 
         # Return the return value
         return return_value
+
+    def __get_beverage_name(self):
+        """Get beverage name from user"""
+        print("What is the beverage name?")
+        self.__print_prompt()
+        beverage_name = input()
+
+        return beverage_name
+
+    def __get_beverage_pack(self):  # FIX ME!!!
+        """Get beverage name from user"""
+        # Prints prompt
+        self.__pack_measure_menu()
+        self.__print_prompt()
+        # Get pack measurement from user
+        selection = input()
+
+        # Verify user selection
+        while not self.__verify_menu_selection(selection):
+            # Print error message
+            self.__print_input_error()
+            # Re-prints prompt
+            self.__pack_measure_menu()
+            self.__print_prompt()
+            # Re-get pack measurement from user
+            selection = input()
+
+        # Sets pack's unit of measurement
+        pack_unit = self.__set_pack_unit(int(selection))
+
+        # Print prompt
+        print("What is the pack volume? (Enter integer or float)")
+        self.__print_prompt()
+        # Get user input
+        pack_measure = input()
+
+        while not self.__verify_pack_num(pack_measure):
+            # Print error message
+            self.__print_input_error()
+            # Re-print prompt
+            print("What is the pack volume? (Enter integer or float)")
+            self.__print_prompt()
+            # Get user input
+            pack_measure = input()
+
+        return f"{pack_measure}{pack_unit}"
+
+    def __get_beverage_price(self):  # FIX ME!!!
+        """Get beverage name from user"""
+        # Print prompt
+        print("What is the beverage price? (Enter integer)")
+        self.__print_prompt()
+        # Get user input
+        beverage_price = input()
+
+        while not self.__verify_float(beverage_price):
+            # Print error message
+            self.__print_input_error()
+            # Re-print prompt
+            print("What is the beverage price? (Enter integer)")
+            self.__print_prompt()
+            # Re-get user input
+            beverage_price = input()
+
+        return beverage_price
+
+    def __get_beverage_active(self):  # FIX ME!!!
+        """Get beverage name from user"""
+        # Print prompt
+        print("What is the beverage active status? (Enter True or False)")
+        self.__print_prompt()
+        # Get user input
+        beverage_active = input().strip()
+
+        while not self.__verify_bool(beverage_active):
+            # Print error message
+            self.__print_input_error()
+            # Print prompt
+            print("What is the beverage active status? (Enter True or False)")
+            self.__print_prompt()
+            # Get user input
+            beverage_active = input().strip()
+
+        return beverage_active
+
+    def __pack_measure_menu(self):
+        """Prints options for pack measurements"""
+        print("What is the beverage pack measurement?")
+        print("1. oz")
+        print("2. ml")
+        print("3. lit")
+        print("4. bbl")
+        print("5. gal")
+        print()
+
+    def __set_pack_unit(self, selection):
+        """Set pack unit of measure based on input"""
+        pack_unit = "fill"
+
+        if selection == 1:
+            pack_unit = "oz."
+        elif selection == 2:
+            pack_unit = "ml"
+        elif selection == 3:
+            pack_unit = "lit"
+        elif selection == 4:
+            pack_unit = "bbl"
+        elif selection == 5:
+            pack_unit = "gal"
+
+        return pack_unit
+
+    def __verify_pack_num(self, num):
+        """Verifies that num is a number"""
+        # Return value
+        return_val = False
+
+        # Split paths if num is a float or an integer
+        if "." in num:
+            # Try to turn num into a positive float. Return val becomes true.
+            try:
+                num = abs(float(num))
+                return_val = True
+            except ValueError:
+                self.__print_input_error
+        else:
+            # Try to turn num into a positive integer. Return val becomes true.
+            try:
+                num = abs(int(num))
+                return_val = True
+            except ValueError:
+                self.__print_input_error
+
+        return return_val
+
+    def __verify_float(self, num):
+        """Verify float for price"""
+        # Return value
+        return_val = False
+
+        # Try to turn num into a positive float. Return val becomes True.
+        try:
+            num = abs(float(num))
+            return_val = True
+        except ValueError:
+            self.__print_input_error()
+
+        return return_val
+
+    def __verify_bool(self, active_bool):
+        """Verify input boolean"""
+        # return value
+        return_val = False
+
+        # Checks that input is either true or false. return value become true.
+        if active_bool.lower() == "false":
+            active_bool = False
+            return_val = True
+        elif active_bool.lower() == "true":
+            active_bool = True
+            return_val = True
+        else:
+            self.__print_input_error()
+
+        return return_val
 
     def __print_input_error(self):
         """Prints error message for invalid user input"""
