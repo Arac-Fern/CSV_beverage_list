@@ -144,9 +144,9 @@ Try to send any dependencies (instances of classes needed inside other classes) 
 | **Total**                        | **100**|
 
 ## Outside Resources Used
-
+os --- Miscellaneous operating system interfaces --- Python 3.14.7 documentation (used for os.system("clear") in program.py)
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
--- The 'add beverage' and 'search list' menu options do not have function
+-- The 'search list' menu option does not have function
 
