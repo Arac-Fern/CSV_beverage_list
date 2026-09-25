@@ -3,6 +3,8 @@
 # Sept 21, 2026
 """Beverage Module"""
 
+# First party imports
+
 
 class Beverage:
     """Class to load individual beverages"""
@@ -36,11 +38,28 @@ class Beverage:
 class BeverageCollection:
     """Class to hold all instances of Beverage"""
 
+    def __init__(self):
+        """Constructor"""
+        self.beverages = []
+
+    def __str__(self):
+        """String method"""
+        # Starts the string
+        beverages_str = ""
+        # Counter for while function
+        i = 0
+        while i < len(self.beverages):
+            # Adds each beverage to beverages_str
+            beverages_str = beverages_str + f"{self.beverages[i]}\n"
+            # Increases counter
+            i = i + 1
+
+        return beverages_str
+
     # Methods
-    def add_beverage(self, beverage_list):  # FIX ME!!!
+    def add_beverage(self, parts):  # FIX ME!!!
         """Add beverage to Beverage_collection"""
-        return
+        self.beverages.append(Beverage(parts[0], parts[1], parts[2], parts[3], parts[4]))
 
     def search_beverage(self, beverage_list):  # FIX ME!!!
-        """Search for a beverage within Beverage_collection"""
-        return
+        """Search for beverage in Beverage_collection"""

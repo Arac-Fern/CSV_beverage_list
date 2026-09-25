@@ -3,9 +3,6 @@
 # Sept 24, 2026
 """Utils module"""
 
-# First party imports
-from beverage import Beverage
-
 
 class CSVProcessor:
     """Process CSV files"""
@@ -29,4 +26,4 @@ class CSVProcessor:
         parts = line.split(",")
 
         # Make instance of beverage to beverage list
-        beverage_list.append(Beverage(parts[0], parts[1], parts[2], parts[3], parts[4]))
+        beverage_list.add_beverage(parts)

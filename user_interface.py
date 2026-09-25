@@ -41,6 +41,16 @@ class UserInterface:
         print("Should not show up for this assignment.")
         print()
 
+    def load_file_message(self):
+        """Print load file message"""
+        print("Loading file.")
+        print()
+
+    def double_load_message(self):
+        """Print message when trying to load file again"""
+        print("File already loaded.")
+        print()
+
     def __print_menu(self):
         """Print menu to user"""
         print("What would you like to do?")

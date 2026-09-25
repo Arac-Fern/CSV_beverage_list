@@ -148,8 +148,5 @@ Try to send any dependencies (instances of classes needed inside other classes) 
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
--- The add() and search() methods in Beverage_collection in beverage.py currently only pass values.
--- Menu option functions are empty
--- utils.py contains unwritten methods
--- csv file path cannot be found
+-- The 'add beverage' and 'search list' menu options do not have function
 
